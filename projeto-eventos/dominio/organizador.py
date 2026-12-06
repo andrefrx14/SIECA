@@ -1,5 +1,4 @@
-from Usuario.usuario import Usuario
-
+from dominio.usuario import Usuario
 class Organizador(Usuario):
     def __init__(self, nome, email, eh_estudante):
         super().__init__(nome, email, eh_estudante)
@@ -11,4 +10,3 @@ class Organizador(Usuario):
     def cancelar_evento(self, evento):
         if evento in self._eventos_criados:
             self._eventos_criados.remove(evento)
-            

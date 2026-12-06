@@ -1,4 +1,4 @@
-from RecomendavelMixin.Recomendavel_mixin import RecomendavelMixin
+from dominio.recomendacao import RecomendavelMixin
 
 class Usuario(RecomendavelMixin):
     def __init__(self, nome, email, eh_estudante):
