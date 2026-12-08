@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIECA - Sistema Integrado de Eventos Comunitários e Acadêmicos</title>
-    <link rel="stylesheet" href="/templates/login/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 <body>
     <main class="principal">
         <section class="forms" aria-label="Acesso à conta">
             <div class="formulario">
-                <form>
+                <form action="{{ url_for('login') }}" method="POST">
                     <h2>Bem-vindo de volta!</h2>
                     <p>Acesse sua conta e continue sua experiência no SIECA.</p>
                     <div class="campos">
@@ -23,14 +23,23 @@
                                 <input type="checkbox" id="lembrar" name="lembrar">
                                 Mostrar senha
                             </label>
-                            <a href="/templates/redefinir_senha/index.html">Esqueci minha senha</a>
+                            <a href="{{ url_for('redefinir_senha') }}">Esqueci minha senha</a>
                         </div>
                         <button type="submit">Entrar</button>
-                        <p class="cadastro">Não tem uma conta? <a href="/templates/cadastro/index.html">Cadastre-se</a></p>
+                        <p class="cadastro">Não tem uma conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a></p>
                     </div>
                 </form>
             </div>
         </section>
     </main>
+
+    <script>
+        const checkboxSenha = document.getElementById('lembrar');
+        const campoSenha = document.getElementById('senha');
+
+        checkboxSenha.addEventListener('change', () => {
+            campoSenha.type = checkboxSenha.checked ? 'text' : 'password';
+        });
+    </script>
 </body>
 </html>

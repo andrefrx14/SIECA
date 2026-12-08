@@ -4,7 +4,7 @@ from dominio.ingresso import Ingresso
 
 
 class Evento(ABC):
-    def __init__( self, titulo: str, categoria: str, data_hora: datetime, local: str, capacidade_maxima: int, status: str):
+    def __init__( self, titulo: str, categoria: str, data_hora: datetime, local: str, capacidade_maxima: int, status: str, descricao: str = ""):
         if capacidade_maxima <= 0:
             raise ValueError("A capacidade máxima deve ser positiva")
         
@@ -14,6 +14,7 @@ class Evento(ABC):
         self.local = local
         self.capacidade_maxima = capacidade_maxima
         self.status = status
+        self.descricao = descricao
         self.ingressos = []
         self.vagas = self.capacidade_maxima
 
@@ -55,9 +56,9 @@ class Evento(ABC):
 
 
 class EventoGratuito(Evento):
-    def __init__(self, aceita_doacao_opcional: bool, titulo, categoria, data_hora, local, capacidade_maxima, status):
+    def __init__(self, aceita_doacao_opcional: bool, titulo, categoria, data_hora, local, capacidade_maxima, status, descricao: str = ""):
         self.aceita_doacao_opcional = aceita_doacao_opcional
-        super().__init__(titulo, categoria, data_hora, local, capacidade_maxima, status)
+        super().__init__(titulo, categoria, data_hora, local, capacidade_maxima, status, descricao)
 
     def calcular_taxa_entrada(self):
         valor_pago = 0.0
@@ -65,9 +66,9 @@ class EventoGratuito(Evento):
 
 
 class EventoPago(Evento):
-    def __init__( self, valor_ingresso: float, titulo, categoria, data_hora, local, capacidade_maxima, status):
+    def __init__( self, valor_ingresso: float, titulo, categoria, data_hora, local, capacidade_maxima, status, descricao: str = ""):
         self.valor_ingresso = valor_ingresso
-        super().__init__(titulo, categoria, data_hora, local, capacidade_maxima, status)
+        super().__init__(titulo, categoria, data_hora, local, capacidade_maxima, status, descricao)
 
     def calcular_taxa_entrada(self):
         valor_pago = self.valor_ingresso

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar novo evento — Conecta Eventos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/criar_evento.css') }}">
+</head>
+<body>
+
+  <main class="container pagina-criar">
+    <header class="cabecalho-pagina">
+      <a href="{{ url_for('visao_geral') }}" class="link-voltar">&larr; Voltar para meus eventos</a>
+      <h1>Criar novo evento</h1>
+      <p>Preencha as informações e publique quando estiver pronto.</p>
+    </header>
+
+    <form action="{{ url_for('criar_evento') }}" method="POST" class="formulario-evento">
+      
+      <!-- Seção 01: Informações básicas -->
+      <section class="card-secao">
+        <div class="secao-lateral">
+          <span class="numero-etapa">01</span>
+          <div>
+            <h2>Informações básicas</h2>
+            <p>Conte às pessoas sobre o seu evento.</p>
+          </div>
+        </div>
+
+        <div class="secao-campos">
+          <div class="campo">
+            <label for="titulo">Título do evento</label>
+            <input type="text" id="titulo" name="titulo" placeholder="Ex: Encontro de Inovação e Tecnologia" required>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria" required>
+              <option value="" disabled selected>Selecione uma categoria</option>
+              <option value="tecnologia">Tecnologia e Inovação</option>
+              <option value="academico">Acadêmico e Pesquisa</option>
+              <option value="cultural">Arte e Cultura</option>
+              <option value="comunitario">Ação Comunitária</option>
+              <option value="esporte">Esporte e Bem-estar</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva a proposta, público e programação..." required></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 02: Data e localização -->
+      <section class="card-secao">
+        <div class="secao-lateral">
+          <span class="numero-etapa">02</span>
+          <div>
+            <h2>Data e localização</h2>
+            <p>Quando e onde o encontro vai acontecer?</p>
+          </div>
+        </div>
+
+        <div class="secao-campos">
+          <div class="grade-tres">
+            <div class="campo">
+              <label for="data">Data</label>
+              <input type="date" id="data" name="data" required>
+            </div>
+
+            <div class="campo">
+              <label for="horario">Horário</label>
+              <input type="time" id="horario" name="horario" required>
+            </div>
+
+            <div class="campo">
+              <label for="local">Local</label>
+              <input type="text" id="local" name="local" placeholder="Endereço ou ambiente online" required>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 03: Vagas e ingresso -->
+      <section class="card-secao">
+        <div class="secao-lateral">
+          <span class="numero-etapa">03</span>
+          <div>
+            <h2>Vagas e ingresso</h2>
+            <p>Defina a capacidade e o tipo de entrada.</p>
+          </div>
+        </div>
+
+        <div class="secao-campos">
+          <div class="campo campo-curto">
+            <label for="capacidade">Capacidade máxima</label>
+            <input type="number" id="capacidade" name="capacidade" value="100" min="1" required>
+          </div>
+
+          <div class="campo">
+            <span class="rotulo-grupo">Tipo do evento</span>
+
+            <div class="opcoes-ingresso">
+              <!-- Opção Gratuito -->
+               
+              <label class="card-opcao" for="tipoGratuito">
+                <input type="radio" id="tipoGratuito" name="tipo_evento" value="gratuito" checked>
+                <div class="opcao-conteudo">
+                  <div class="opcao-icone">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Gratuito</strong>
+                    <span>Sem cobrança de ingresso</span>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Opção Pago -->
+              <label class="card-opcao" for="tipoPago">
+                <input type="radio" id="tipoPago" name="tipo_evento" value="pago">
+                <div class="opcao-conteudo">
+                  <div class="opcao-icone">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                      <circle cx="12" cy="12" r="2"></circle>
+                      <path d="M6 12h.01M18 12h.01"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Pago</strong>
+                    <span>Defina o valor da entrada</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Campo extra exibido apenas quando "Pago" é selecionado -->
+          <div class="campo campo-curto oculto" id="blocoValor">
+            <label for="valor">Valor do ingresso (R$)</label>
+            <input type="number" id="valor" name="valor" step="0.01" min="0.01" placeholder="Ex: 25,00">
+          </div>
+        </div>
+      </section>
+
+      <!-- Botões finais -->
+      <div class="acoes-formulario">
+        <button type="submit" name="acao" value="rascunho" class="btn btn-contorno">Salvar como rascunho</button>
+        <button type="submit" name="acao" value="publicar" class="btn btn-primario">Publicar evento</button>
+      </div>
+
+    </form>
+  </main>
+
+  <script>
+    const radioGratuito = document.getElementById('tipoGratuito');
+    const radioPago = document.getElementById('tipoPago');
+    const blocoValor = document.getElementById('blocoValor');
+    const inputValor = document.getElementById('valor');
+
+    function atualizarTipoIngresso() {
+      if (radioPago.checked) {
+        blocoValor.classList.remove('oculto');
+        inputValor.required = true;
+        inputValor.focus();
+      } else {
+        blocoValor.classList.add('oculto');
+        inputValor.required = false;
+        inputValor.value = '';
+      }
+    }
+
+    radioGratuito.addEventListener('change', atualizarTipoIngresso);
+    radioPago.addEventListener('change', atualizarTipoIngresso);
+  </script>
+
+</body>
+</html>
