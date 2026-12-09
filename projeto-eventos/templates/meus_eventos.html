@@ -83,12 +83,20 @@
       </div>
     </aside>
 
+    <div class="area-principal">
+      <main class="conteudo-principal">
+        <section class="cabecalho-pagina">
+          <h1>Meus eventos</h1>
+          <p>Gerencie os eventos criados por você.</p>
+        </section>
+
         {% if eventos %}
           <div class="lista-eventos">
             {% for evento in eventos %}
+              {% set preco = evento.calcular_taxa_entrada() %}
               <article class="card-evento">
                 <div class="card-topo">
-                  <span class="badge-categoria">{{ evento.categoria }}</span>
+                  <span class="badge-categoria">{{ evento.categoria | capitalize }}</span>
                   <span class="badge-status">{{ evento.status }}</span>
                 </div>
                 <h2>{{ evento.titulo }}</h2>
@@ -96,11 +104,11 @@
                 <ul class="detalhes">
                   <li><strong>Data/Hora:</strong> {{ evento.data_hora.strftime('%d/%m/%Y %H:%M') if evento.data_hora else 'A definir' }}</li>
                   <li><strong>Local:</strong> {{ evento.local }}</li>
-                  <li><strong>Vagas restantes:</strong> {{ evento.capacidade }}</li>
+                  <li><strong>Vagas restantes:</strong> {{ evento.vagas_disponiveis() }}</li>
                   <li>
                     <strong>Valor:</strong>
-                    {% if evento.valor is defined and evento.valor > 0 %}
-                      R$ {{ '%.2f'|format(evento.valor) }}
+                    {% if preco > 0 %}
+                      R$ {{ '%.2f'|format(preco) }}
                     {% else %}
                       Gratuito
                     {% endif %}

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/visao_geral.css') }}">
 </head>
 <body>
-
+  
   <div class="layout-dashboard">
     <!-- Barra Lateral -->
     <aside class="sidebar">
@@ -22,7 +22,7 @@
             <span></span>
           </div>
           <div class="logo-texto">
-            <strong>Conecta</strong>
+            <strong>SIECA</strong>
             <span>Eventos</span>
           </div>
         </a>
@@ -47,7 +47,7 @@
           Criar eventos
         </a>
 
-        <a href="#" class="item-menu">
+        <a href="{{ url_for('meus_ingressos') }}" class="item-menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="6" width="20" height="12" rx="2"></rect>
             <circle cx="12" cy="12" r="2"></circle>
@@ -56,7 +56,7 @@
           Meus ingressos
         </a>
 
-        <a href="#" class="item-menu">
+        <a href="{{ url_for('meus_eventos') }}" class="item-menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -120,6 +120,7 @@
                 {% set preco = evento.calcular_taxa_entrada() %}
                 <article class="card-evento"
                   data-index="{{ loop.index0 }}"
+                  data-eh-criador="{{ 'true' if usuario and evento.criador_email == usuario.email else 'false' }}"
                   data-titulo="{{ evento.titulo }}"
                   data-titulo-busca="{{ evento.titulo | lower }}"
                   data-categoria="{{ evento.categoria | capitalize }}"
@@ -199,7 +200,8 @@
     if (inputBusca && cardsEvento.length > 0) {
       inputBusca.addEventListener('input', () => {
         const termo = inputBusca.value.toLowerCase().trim();
-        cardsEvento.forEach(card => {
+        cardsEvento.forEach(card =>   
+        {
           const titulo = card.getAttribute('data-titulo-busca');
           card.style.display = titulo.includes(termo) ? 'flex' : 'none';
         });
@@ -211,6 +213,20 @@
         const index = card.dataset.index;
         const preco = parseFloat(card.dataset.preco);
         const vagas = parseInt(card.dataset.vagas);
+        const ehCriador = card.dataset.ehCriador === 'true';
+        if (ehCriador) {
+          btnConfirmarIngresso.disabled =  true;
+          btnConfirmarIngresso.textContent = 'Você é o organizador deste evento';
+        } else if (vagas <= 0) {
+          btnConfirmarIngresso.disabled = true;
+          btnConfirmarIngresso.textContent = 'Vagas esgotadas';
+        } else {
+          btnConfirmarIngresso.disabled = false;
+          btnConfirmarIngresso.textContent = preco === 0
+            ? 'Garantir ingresso gratuito'
+            : `Comprar ingresso (R$ ${preco.toFixed(2).replace('.', ',')})`;
+        }
+
 
         document.getElementById('modalCategoria').textContent = card.dataset.categoria;
         document.getElementById('modalTitulo').textContent = card.dataset.titulo;
