@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil — SIECA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
+</head>
+<body>
+
+  {% set nome_atual = usuario.nome if usuario else 'Marina Alves' %}
+  {% set partes_nome = nome_atual.split() %}
+  {% set iniciais = (partes_nome[0][0] + partes_nome[-1][0]).upper() if partes_nome|length > 1 else nome_atual[:2].upper() %}
+
+  <main class="container pagina-perfil">
+    <a href="{{ url_for('visao_geral') }}" class="link-voltar">&larr; Voltar para visão geral</a>
+
+    <section class="cabecalho-pagina">
+      <div>
+        <h1>Meu perfil</h1>
+        <p>Gerencie suas informações pessoais e preferências.</p>
+      </div>
+
+      <button type="button" class="btn btn-contorno" id="btnEditarInfo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+        </svg>
+        Editar informações
+      </button>
+    </section>
+
+    <div class="grade-perfil">
+      <aside class="card card-resumo">
+        <div class="card-banner"></div>
+        <div class="card-resumo-corpo">
+          <div class="avatar-grande" id="avatarCard">{{ iniciais }}</div>
+          <h2 id="nomeCard">{{ nome_atual }}</h2>
+        </div>
+      </aside>
+
+      <section class="card card-detalhes">
+        <form id="formInfo" action="{{ url_for('atualizar_perfil') }}" method="POST" class="bloco-formulario">
+          <h2>Informações pessoais</h2>
+
+          <div class="grade-campos">
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" value="{{ usuario.nome if usuario else 'Marina Alves' }}" disabled required>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" value="{{ usuario.email if usuario else 'marina.alves@email.com' }}" disabled required>
+            </div>
+
+            <div class="campo">
+              <label for="perfil">Perfil</label>
+              <select id="perfil" name="perfil" disabled>
+                <option value="estudante" {% if not usuario or usuario.eh_estudante %}selected{% endif %}>Sou estudante</option>
+                <option value="professor">Sou professor(a)</option>
+                <option value="organizador">Sou organizador(a)</option>
+                <option value="comunidade" {% if usuario and not usuario.eh_estudante %}selected{% endif %}>Comunidade externa</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="instituicao">Instituição</label>
+              <input type="text" id="instituicao" name="instituicao" value="{{ instituicao if instituicao else 'IFRN - Campus Pau dos Ferros' }}" disabled>
+            </div>
+          </div>
+
+          <div class="acoes-bloco oculto" id="acoesInfo">
+            <button type="button" class="btn btn-contorno" id="btnCancelarInfo">Cancelar</button>
+            <button type="submit" class="btn btn-primario">Salvar alterações</button>
+          </div>
+        </form>
+
+        <hr class="divisor">
+
+        <div class="bloco-seguranca">
+          <div class="seguranca-cabecalho">
+            <div>
+              <h3>Senha e segurança</h3>
+              <p id="statusSenha">Última alteração há 3 meses</p>
+            </div>
+
+            <button type="button" class="btn btn-suave" id="btnAbrirSenha">
+              Alterar senha
+            </button>
+          </div>
+
+          <form id="formSenha" action="{{ url_for('alterar_senha') }}" method="POST" class="form-senha oculto">
+            <div class="grade-campos-senha">
+              <div class="campo">
+                <label for="senhaAtual">Senha atual</label>
+                <input type="password" id="senhaAtual" name="senha_atual" placeholder="Digite sua senha atual" required>
+              </div>
+
+              <div class="campo">
+                <label for="novaSenha">Nova senha</label>
+                <input type="password" id="novaSenha" name="nova_senha" placeholder="Mínimo 6 caracteres" minlength="6" required>
+              </div>
+
+              <div class="campo">
+                <label for="confirmarSenha">Confirmar nova senha</label>
+                <input type="password" id="confirmarSenha" name="confirmar_senha" placeholder="Repita a nova senha" minlength="6" required>
+              </div>
+            </div>
+
+            <p class="mensagem-feedback" id="feedbackSenha"></p>
+
+            <div class="acoes-bloco">
+              <button type="button" class="btn btn-contorno" id="btnCancelarSenha">Cancelar</button>
+              <button type="submit" class="btn btn-primario">Atualizar senha</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const btnEditarInfo = document.getElementById('btnEditarInfo');
+    const btnCancelarInfo = document.getElementById('btnCancelarInfo');
+    const formInfo = document.getElementById('formInfo');
+    const acoesInfo = document.getElementById('acoesInfo');
+    const camposInfo = formInfo.querySelectorAll('input, select');
+
+    const btnAbrirSenha = document.getElementById('btnAbrirSenha');
+    const btnCancelarSenha = document.getElementById('btnCancelarSenha');
+    const formSenha = document.getElementById('formSenha');
+    const feedbackSenha = document.getElementById('feedbackSenha');
+
+    let valoresOriginais = {};
+
+    btnEditarInfo.addEventListener('click', () => {
+      camposInfo.forEach(campo => {
+        valoresOriginais[campo.id] = campo.value;
+        campo.disabled = false;
+      });
+      acoesInfo.classList.remove('oculto');
+      btnEditarInfo.classList.add('oculto');
+      document.getElementById('nome').focus();
+    });
+
+    btnCancelarInfo.addEventListener('click', () => {
+      camposInfo.forEach(campo => {
+        campo.value = valoresOriginais[campo.id];
+        campo.disabled = true;
+      });
+      acoesInfo.classList.add('oculto');
+      btnEditarInfo.classList.remove('oculto');
+    });
+
+    btnAbrirSenha.addEventListener('click', () => {
+      formSenha.classList.remove('oculto');
+      btnAbrirSenha.classList.add('oculto');
+      feedbackSenha.textContent = '';
+      document.getElementById('senhaAtual').focus();
+    });
+
+    btnCancelarSenha.addEventListener('click', () => {
+      formSenha.reset();
+      formSenha.classList.add('oculto');
+      btnAbrirSenha.classList.remove('oculto');
+      feedbackSenha.textContent = '';
+    });
+
+    formSenha.addEventListener('submit', (e) => {
+      const nova = document.getElementById('novaSenha').value;
+      const confirmar = document.getElementById('confirmarSenha').value;
+
+      if (nova !== confirmar) {
+        e.preventDefault();
+        feedbackSenha.textContent = 'A confirmação da nova senha não confere.';
+        feedbackSenha.className = 'mensagem-feedback erro';
+      }
+    });
+  </script>
+
+</body>
+</html>
