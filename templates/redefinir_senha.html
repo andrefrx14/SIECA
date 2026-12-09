@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIECA - Sistema Integrado de Eventos Comunitários e Acadêmicos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/redefinir_senha.css') }}">
+</head>
+<body>
+    <main class="principal">
+        <section class="forms" aria-label="Acesso à conta">
+            <div class="formulario">
+                <form action="{{ url_for('redefinir_senha') }}" method="POST">
+                    <h2>Redefina sua Senha</h2>
+                    <p>Informe seu email para redefinir sua senha.</p>
+                    <div class="campos">
+                        <input type="email" id="email" name="email" placeholder="Digite seu email" autocomplete="email" required>
+                        <button type="submit">Redefinir Senha</button>
+                        <a class="voltar" href="{{ url_for('login') }}">Voltar</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
