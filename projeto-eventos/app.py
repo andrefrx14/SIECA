@@ -1,6 +1,6 @@
 from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, session
-from dominio import Usuario, EventoGratuito, EventoPago
+from dominio import Usuario, Organizador, EventoGratuito, EventoPago
 import uuid
 
 app = Flask(__name__)
@@ -32,7 +32,7 @@ def cadastro():
         email = request.form.get("email")
 
         if not any(u.email == email for u in usuarios):
-            novo_usuario = Usuario(nome=nome, email=email, eh_estudante=True)
+            novo_usuario = Organizador(nome=nome, email=email, eh_estudante=True)
             usuarios.append(novo_usuario)
 
         return redirect(url_for("login"))
@@ -41,7 +41,7 @@ def cadastro():
 
 
 @app.route("/login", methods=["GET", "POST"])
-def login():
+def login():    
     if request.method == "POST":
         email = request.form.get("email")
 
@@ -94,6 +94,7 @@ def criar_evento():
             evento = EventoPago(valor, titulo, categoria, data_hora, local, capacidade, status, descricao)
 
         evento.criador_email = usuario_atual.email
+        usuario_atual.criar_evento(evento)
         eventos.append(evento)
 
         return redirect(url_for("visao_geral"))
@@ -170,18 +171,11 @@ def inscrever_evento(indice):
     if 0 <= indice < len(eventos):
         evento = eventos[indice]
 
-        if getattr(evento, "criador_email", None) == usuario_atual.email:
+        if evento in usuario_atual._eventos_criados:
             return redirect(url_for("visao_geral"))
-
-        ja_inscrito = any(
-            getattr(ing, "evento", None) == evento
-            for ing in usuario_atual.consultar_ingressos()
-        )
-        if ja_inscrito:
-            return redirect(url_for("visao_geral"))
-
+        
         codigo_ingresso = f"ING-{uuid.uuid4().hex[:6].upper()}"
-        ingresso = evento.inscrever(codigo_ingresso)
+        ingresso = evento.inscrever(usuario_atual, codigo_ingresso)
 
         if ingresso:
             ingresso.evento = evento
@@ -203,7 +197,7 @@ def meus_eventos():
     return render_template(
         "meus_eventos.html",
         usuario=usuario_atual,
-        eventos=eventos_do_usuario
+        eventos=usuario_atual.eventos_criados
     )
 
 

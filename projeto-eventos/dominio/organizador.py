@@ -7,6 +7,10 @@ class Organizador(Usuario):
         super().__init__(nome, email, eh_estudante)
         self._eventos_criados = []
 
+    @property
+    def eventos_criados(self):
+        return self._eventos_criados
+
     def criar_evento(self, evento):
         """Representa a criação de um evento."""
         self._eventos_criados.append(evento)

@@ -119,7 +119,7 @@
                 {% set preco = evento.calcular_taxa_entrada() %}
                 <article class="card-evento"
                   data-index="{{ loop.index0 }}"
-                  data-eh-criador="{{ 'true' if usuario and evento.criador_email == usuario.email else 'false' }}"
+                  data-eh-criador="{{ 'true' if usuario and evento in usuario.eventos_criados else 'false' }}"
                   data-titulo="{{ evento.titulo }}"
                   data-titulo-busca="{{ evento.titulo | lower }}"
                   data-categoria="{{ evento.categoria | capitalize }}"

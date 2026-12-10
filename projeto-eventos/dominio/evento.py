@@ -18,16 +18,20 @@ class Evento(ABC):
         self.status = status
         self.descricao = descricao
         self.ingressos = []
+        self.participantes = []
         self.vagas = self.capacidade_maxima
 
     def vagas_disponiveis(self):
         """Retorna as vagas disponíveis no evento."""
         return self.vagas
 
-    def inscrever(self, codigo):
+    def inscrever(self, usuario, codigo):
         """Método para se inscrever no evento."""
         if self.status == "Cancelado":
             print("O evento está cancelado, não é possivel se inscrever")
+            return None
+
+        if usuario in self.participantes:
             return None
 
         if self.vagas <= 0:
@@ -38,6 +42,7 @@ class Evento(ABC):
 
         ingresso = Ingresso(codigo, valor_pago)
         self.ingressos.append(ingresso)
+        self.participantes.append(usuario)
         self.vagas -= 1
 
         return ingresso
