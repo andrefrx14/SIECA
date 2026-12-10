@@ -31,7 +31,6 @@ def cadastro():
         nome = request.form.get("nome")
         email = request.form.get("email")
 
-        # Evita cadastrar e-mail duplicado
         if not any(u.email == email for u in usuarios):
             novo_usuario = Usuario(nome=nome, email=email, eh_estudante=True)
             usuarios.append(novo_usuario)
@@ -94,7 +93,6 @@ def criar_evento():
             valor = float(request.form.get("valor"))
             evento = EventoPago(valor, titulo, categoria, data_hora, local, capacidade, status, descricao)
 
-        # Registra quem criou o evento
         evento.criador_email = usuario_atual.email
         eventos.append(evento)
 
