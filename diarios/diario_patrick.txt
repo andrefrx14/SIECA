@@ -1,0 +1,14 @@
+ === Entrada 1 ============================================
+Data e hora: 2026-12-10, 09h30–após 10h15
+Ferramenta e modelo: Inteligência Artificial (ChatGPT)
+Prompt (literal): "Preciso organizar as classes Usuario e Organizador em pastas separadas no repositório. Como corrigir as importações entre os arquivos, verificar a herança com super(), testar os métodos criar_evento() e cancelar_evento() e realizar o commit e o Pull Request utilizando Git e GitHub? Quero entender as etapas, sem receber tudo pronto."
+
+Resposta (resumo): A orientação explicou como organizar os arquivos em pastas separadas, ajustar os caminhos de importação, utilizar super() para inicializar corretamente a classe herdada e realizar testes para verificar o funcionamento dos métodos. Também explicou os comandos e procedimentos necessários para criar uma branch, preparar os arquivos, realizar o commit, enviar as alterações ao GitHub e preparar um Pull Request.
+
+O que entendi: A organização dos arquivos em pastas exige atenção aos caminhos de importação. Também compreendi melhor como funciona a herança por meio de super(), como testar os métodos de uma classe e como utilizar branches e Pull Requests para colaborar em um projeto compartilhado.
+
+O que mudei: Organizei os arquivos usuario.py e organizador.py em suas respectivas pastas, corrigi as importações, configurei o arquivo .gitignore e preparei as alterações para o envio ao GitHub. Realizei o commit com a mensagem feat: implementa Usuario e Organizador, utilizando a branch feature/patrick-usuario-organizador.
+
+Como verifiquei: Executei testes no terminal para conferir as importações, a criação de um objeto Organizador, o funcionamento da herança com super() e os métodos criar_evento() e cancelar_evento(), verificando a inclusão e a remoção de eventos da lista.
+
+O que descartei: Manter os arquivos desorganizados ou utilizar caminhos de importação incorretos. Também evitei enviar arquivos temporários, como os diretórios __pycache__, configurando o .gitignore para impedir que arquivos desnecessários fossem enviados ao GitHub.
