@@ -120,6 +120,7 @@
                 {% set preco = evento.calcular_taxa_entrada() %}
                 <article class="card-evento"
                   data-index="{{ loop.index0 }}"
+                  data-eh-criador="{{ 'true' if usuario and evento.criador_email == usuario.email else 'false' }}"
                   data-titulo="{{ evento.titulo }}"
                   data-titulo-busca="{{ evento.titulo | lower }}"
                   data-categoria="{{ evento.categoria | capitalize }}"
@@ -199,7 +200,8 @@
     if (inputBusca && cardsEvento.length > 0) {
       inputBusca.addEventListener('input', () => {
         const termo = inputBusca.value.toLowerCase().trim();
-        cardsEvento.forEach(card => {
+        cardsEvento.forEach(card =>   
+        {
           const titulo = card.getAttribute('data-titulo-busca');
           card.style.display = titulo.includes(termo) ? 'flex' : 'none';
         });
@@ -211,6 +213,20 @@
         const index = card.dataset.index;
         const preco = parseFloat(card.dataset.preco);
         const vagas = parseInt(card.dataset.vagas);
+        const ehCriador = card.dataset.ehCriador === 'true';
+        if (ehCriador) {
+          btnConfirmarIngresso.disabled =  true;
+          btnConfirmarIngresso.textContent = 'Você é o organizador deste evento';
+        } else if (vagas <= 0) {
+          btnConfirmarIngresso.disabled = true;
+          btnConfirmarIngresso.textContent = 'Vagas esgotadas';
+        } else {
+          btnConfirmarIngresso.disabled = false;
+          btnConfirmarIngresso.textContent = preco === 0
+            ? 'Garantir ingresso gratuito'
+            : `Comprar ingresso (R$ ${preco.toFixed(2).replace('.', ',')})`;
+        }
+
 
         document.getElementById('modalCategoria').textContent = card.dataset.categoria;
         document.getElementById('modalTitulo').textContent = card.dataset.titulo;
