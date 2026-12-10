@@ -1,0 +1,107 @@
+=== Entrada 1 ============================================
+Data e hora: 2026-11-27, 19:20
+Ferramenta e modelo: Gemini, conversa anterior
+Prompt (literal): "Quero fazer um sistema de eventos comunitários e acadêmicos
+para o trabalho final de POO, mantendo a pasta dominio/ pura e usando Flask
+com HTML e CSS como interface externa. Como estruturar as classes e a UML
+para aproveitar herança, classe abstrata e polimorfismo?"
+Resposta (resumo): separar as regras de negócio puras no pacote dominio/
+(sem imports do Flask) e deixar app.py apenas como camada de interface web.
+Modelar Evento como classe abstrata (ABC) com calcular_taxa_entrada()
+polimórfico para EventoGratuito e EventoPago, Organizador herdando de
+Usuario, e RecomendavelMixin como interface abstrata para filtragem por
+interesses.
+O que entendi: a arquitetura em camadas isola o domínio orientado a objetos
+da interface web, permitindo que as mesmas classes funcionem tanto no
+terminal quanto no Flask sem acoplamento.
+O que mudei: elaborei o diagrama de classes UML e a estrutura inicial do
+repositório SIECA com dominio/ separado de app.py, templates/ e static/.
+Escrevi os arquivos manualmente seguindo a modelagem definida.
+Como verifiquei: validei a coerência das associações, heranças e métodos
+abstratos no diagrama UML antes de iniciar a codificação em Python.
+O que descartei: colocar rotas Flask ou lógica de requisição HTTP dentro
+das classes de dominio/, pois violaria o isolamento da camada de negócio.
+
+=== Entrada 2 ============================================
+Data e hora: 2026-12-06, 16:15
+Ferramenta e modelo: Gemini, conversa anterior
+Prompt (literal): "Antes cada classe estava em uma pasta separada, agora
+juntei tudo na pasta dominio/ e criei o __init__.py. Para que serve o
+__init__.py, por que o VS Code deixa os imports apagados e como garanto
+que o __pycache__ não suba no Git?"
+Resposta (resumo): o __init__.py transforma dominio/ em um pacote Python
+importável e centraliza as exportações; o VS Code marca os imports como
+apagados apenas porque eles são reexportados ali e usados em outro arquivo
+(app.py), não sendo necessário usar __all__. Já o __pycache__/ guarda
+bytecode compilado pelo Python e deve ser ignorado no .gitignore.
+O que entendi: a modularização por pacotes organiza o projeto sem exigir
+múltiplos imports espalhados pelo controlador, e arquivos temporários de
+execução do interpretador não pertencem ao controle de versão.
+O que mudei: consolidei todas as classes de negócio dentro de
+projeto-eventos/dominio/, mantive os imports limpos em dominio/__init__.py
+(sem __all__) e configurei __pycache__/ no .gitignore. Fiz as alterações
+manualmente no repositório.
+Como verifiquei: executei o app.py importando as classes diretamente de
+dominio (from dominio import Usuario, Organizador, EventoGratuito,
+EventoPago) e conferi via git status que o __pycache__ foi ignorado.
+O que descartei: manter pastas individuais para cada classe e adicionar
+__all__ no __init__.py, o que traria verbosidade desnecessária ao projeto.
+
+=== Entrada 3 ============================================
+Data e hora: 2026-12-08, 21:30
+Ferramenta e modelo: Gemini, conversa anterior
+Prompt (literal): "duas duvidas, como colocar no superinit do evento pago e
+gratuito, e onde coloca o descricao=request?"
+Resposta (resumo): nas subclasses EventoGratuito e EventoPago, o parâmetro
+descricao: str = "" precisa ser recebido no __init__ próprio e repassado
+para a superclasse através de super().__init__(..., descricao). Já no
+app.py, descricao = request.form.get("descricao") deve ser lido junto aos
+demais campos do formulário POST na rota /criar-evento antes de instanciar
+o evento.
+O que entendi: quando a superclasse recebe um novo atributo no construtor,
+todas as subclasses que a estendem precisam aceitar esse parâmetro e
+encaminhá-lo via super().__init__() para que o estado do objeto seja
+inicializado corretamente.
+O que mudei: atualizei o construtor de Evento e os super().__init__() de
+EventoGratuito e EventoPago em dominio/evento.py, e passei a capturar
+request.form.get("descricao") na rota criar_evento() do app.py. Escrevi
+as alterações à mão no código.
+Como verifiquei: cadastrei eventos gratuitos e pagos pelo formulário web e
+conferi que a descrição foi armazenada no objeto e exibida nos cards da
+visão geral.
+O que descartei: atribuir evento.descricao = descricao fora do construtor
+no app.py, o que deixaria o objeto incompleto no momento da criação.
+
+=== Entrada 4 ============================================
+Data e hora: 2026-12-09, 09:45
+Ferramenta e modelo: Gemini, conversa atual
+Prompt (literal): "outra coisa, meu amigo olhando o codigo, percebeu que
+organizador não está sendo usado, como a gente pode fazer para ele ser usado? /
+mas nesse caso, quando criar conta, só vai ter organizador? usuario ainda
+existe? / 2. Padronizar os métodos de Evento - Decidir se a inscrição
+receberá um Usuario ou um código de ingresso e manter essa decisão
+consistente na UML e no código."
+Resposta (resumo): como Organizador herda de Usuario (relação "é um"),
+instanciar o usuário como Organizador no cadastro mantém todos os métodos
+e atributos de Usuario via super().__init__() e habilita criar_evento() e
+eventos_criados. Já em Evento.inscrever(), passar (usuario, codigo) permite
+validar diretamente no domínio se o participante já está inscrito,
+mantendo o código fiel ao diagrama UML.
+O que entendi: na herança, a subclasse não anula a superclasse — todo
+Organizador continua sendo um Usuario com capacidades estendidas. Além
+disso, regras de negócio como impedir inscrições duplicadas devem ficar
+encapsuladas na própria classe de domínio (Evento) e não espalhadas nas
+rotas do Flask.
+O que mudei: passei a instanciar Organizador no cadastro, utilizei
+criar_evento() e eventos_criados nas rotas de criação e bloqueio de
+auto-inscrição, e padronizei a assinatura de Evento.inscrever(usuario,
+codigo) com verificação de participantes no domínio. Escrevi as alterações
+manualmente e revisei a consistência com a UML.
+Como verifiquei: executei o servidor Flask (python app.py), cadastrei duas
+contas distintas, criei um evento e testei no navegador que o organizador
+não consegue adquirir ingresso no próprio evento e um participante não
+consegue emitir ingresso duplicado.
+O que descartei: promover Usuario para Organizador apenas no momento de
+criar evento (adicionaria lógica de conversão de instância desnecessária
+no controlador) e checar duplicidade de ingresso apenas nas rotas do
+Flask (enfraqueceria o modelo de domínio).

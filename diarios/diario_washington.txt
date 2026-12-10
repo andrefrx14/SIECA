@@ -1,0 +1,51 @@
+Diário de Uso de Inteligência Artificial - Washington
+
+Entrada 1 - Identidade do projeto
+Data e hora: 2026-12-02, 13:22
+Ferramenta e modelo: ChatGPT (GPT-6), conversa sobre identidade do projeto.
+Prompt (literal): "Como poderíamos encontrar um nome mais profissional para o nosso projeto? A sigla atual representa bem a proposta ou seria interessante pensar em outras possibilidades?"
+Resposta (resumo): foram discutidas possibilidades de nomes e siglas que representassem melhor a proposta do sistema, considerando sua finalidade de descoberta e gerenciamento de eventos, assim chegamos a sigla SIECA (Sistema integrado de eventos comunitários e acadêmicos)
+O que entendi: o nome de um projeto precisa transmitir sua finalidade, ser fácil de lembrar e apresentar uma identidade profissional.
+O que mudei: considerei outras possibilidades de nomenclatura para melhorar a identidade do projeto.
+Como verifiquei: analisei se os nomes sugeridos tinham relação com as funcionalidades e os objetivos do sistema.
+O que descartei: nomes muito genéricos ou que não transmitiam claramente a proposta do projeto.
+
+Entrada 2 - Arquitetura e UML
+Data e hora: 2026-12-02, 14:10
+Ferramenta e modelo: ChatGPT (GPT-6), conversa sobre arquitetura e UML.
+Prompt (literal): "Por que a classe Evento é abstrata? Também gostaria de entender como essa estrutura se relacionaria com o Flask e as páginas desenvolvidas em HTML e CSS."
+Resposta (resumo): foi explicado que a classe Evento pode ser abstrata por representar uma estrutura geral, enquanto EventoGratuito e EventoPago são especializações. Também foi esclarecido como o Flask conecta as classes do domínio às rotas e aos templates HTML, enquanto o CSS fica responsável pela apresentação visual.
+O que entendi: a classe Evento representa uma estrutura geral, por isso é abstrata. O Flask faz a integração entre a lógica do sistema e a interface, mantendo as responsabilidades organizadas.
+O que mudei: utilizei as explicações para compreender melhor a arquitetura e avaliar a organização das responsabilidades no projeto.
+Como verifiquei: comparei as explicações com a estrutura das classes e os requisitos do sistema.
+O que descartei: concentrar toda a lógica do sistema diretamente nas rotas do Flask, pois isso poderia misturar diferentes responsabilidades.
+
+Entrada 3 - Responsabilidade pelo check-in
+Data e hora: 2026-12-02, 23:25
+Ferramenta e modelo: ChatGPT (GPT-6), conversa sobre responsabilidades das classes.
+Prompt (literal): "Consultar o check_in não deveria ser no usuário organizador?"
+Resposta (resumo): foi explicado que o próprio Ingresso pode possuir um método para consultar o estado do check-in, já que essa informação pertence ao objeto. O Organizador pode coordenar a verificação do ingresso e a realização do check-in.
+O que entendi: existe uma diferença entre uma classe armazenar e consultar suas próprias informações e outra classe executar ou coordenar uma operação sobre ela.
+O que mudei: considerei melhor a distribuição das responsabilidades entre Ingresso e Organizador na estrutura do projeto.
+Como verifiquei: analisei qual classe deveria armazenar o estado do check-in.
+O que descartei: concentrar todo o controle do check-in no organizador, sem considerar que o ingresso também possui responsabilidades sobre seu próprio estado.
+
+Entrada 4 - Apresentação do projeto
+Data e hora: 2026-12-08, 09:24
+Ferramenta e modelo: ChatGPT (GPT-6), conversa sobre apresentação do projeto.
+Prompt (literal): "Como podemos organizar uma apresentação do nosso projeto no formato de pitch, considerando que temos no máximo três minutos? Quais informações são realmente importantes para apresentar nesse tempo?"
+Resposta (resumo): foram discutidos os principais elementos de uma apresentação curta, como o problema identificado, a solução proposta, o público-alvo e as funcionalidades mais importantes do sistema.
+O que entendi: uma apresentação no formato pitch precisa transmitir a proposta e o valor do projeto de maneira objetiva, sem aprofundar excessivamente os detalhes técnicos.
+O que mudei: reorganizei as informações do slide considerando o tempo disponível para a apresentação.
+Como verifiquei: avaliei se os principais pontos poderiam ser apresentados de maneira clara dentro dos três minutos.
+O que descartei: explicações muito detalhadas sobre código e implementação, pois não seriam essenciais para apresentar a ideia central do sistema.
+
+Entrada 5 - Coerência entre código e UML
+Data e hora: 2026-12-08, 10:00
+Ferramenta e modelo: ChatGPT (GPT-6), conversa sobre implementação e modelagem.
+Prompt (literal): “Como posso identificar se existe alguma diferença entre o que foi planejado no diagrama e o que realmente foi implementado?"
+Resposta (resumo): foi discutida a importância de comparar a implementação com o diagrama de classes, observando se as classes, os atributos, os métodos e os relacionamentos estavam coerentes com a modelagem.
+O que entendi: não basta que o código funcione. É importante que sua estrutura também esteja de acordo com a arquitetura planejada e documentada na UML.
+O que mudei: utilizei essa análise como referência para revisar a organização do código e identificar possíveis divergências em relação ao diagrama. Encontrei algumas divergências na parte de POO e na parte do Flask.
+Como verifiquei: comparei as classes e seus relacionamentos com os elementos apresentados na UML.
+O que descartei: considerar a UML apenas como uma documentação inicial, sem acompanhar sua correspondência com a implementação.
