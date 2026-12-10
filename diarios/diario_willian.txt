@@ -1,0 +1,80 @@
+# Diário de Uso de Inteligência Artificial — Willian
+
+### Entrada 4 ============================================
+**Data e hora:** 2026-12-02, 1:09 AM 
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI. 
+**Prompt (reconstruído):** "Minha parte é Ingressos e RecomendavelMixin. Veja se os códigos estão certos e se a UML está correta. Também quero entender como funciona a parte de consultar o check-in."  
+**Resposta (resumo):** foi analisada a responsabilidade da classe `Ingresso`, incluindo código, valor pago, realização e consulta do check-in.  
+**O que entendi:** o ingresso controla seu próprio estado de check-in. O método de consulta verifica se ele já foi realizado, enquanto o método de realização altera esse estado.  
+**O que mudei:** desenvolvi e revisei os métodos de realização e consulta de check-in na classe `Ingresso`.  
+**Como verifiquei:** revisando os métodos e conferindo o comportamento do estado do check-in.  
+**O que descartei:** duplicar o controle do estado do check-in em outras classes sem necessidade.
+
+### Entrada 5 ============================================
+**Data e hora:** 2026-12-02, horário 02:43
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI. 
+**Prompt (reconstruído):** "Consultar o check-in não deveria ser responsabilidade do usuário organizador?"  
+**Resposta (resumo):** foi explicada a diferença entre o ingresso armazenar o estado do check-in e o organizador ter a responsabilidade de consultar ou validar esse estado.  
+**O que entendi:** o ingresso mantém a informação sobre o check-in, enquanto o organizador pode ser responsável por realizar a operação no contexto da gestão do evento.  
+**O que mudei:** considerei essa separação de responsabilidades ao avaliar a UML e a implementação.  
+**Como verifiquei:** comparando as responsabilidades das classes `Ingresso` e `Usuario`.  
+**O que descartei:** transferir todo o controle interno do ingresso para o organizador.
+
+### Entrada 6 ============================================
+**Data e hora:** 2026-12-04, 02:31  
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI.  
+**Prompt (reconstruído):** "Estou desenvolvendo as classes Evento, EventoGratuito e EventoPago. Analise se a implementação está correta e explique os problemas encontrados."  
+**Resposta (resumo):** foram discutidos herança, classe abstrata, sobrescrita do método `calcular_taxa_entrada()` e criação de ingressos durante a inscrição. Também foi explicado como o polimorfismo permite que cada tipo de evento calcule seu próprio valor.  
+**O que entendi:** os tipos de evento compartilham atributos e comportamentos, mas podem implementar regras diferentes para calcular o valor do ingresso.  
+**O que mudei:** ajustei a implementação para manter a mesma assinatura do método `calcular_taxa_entrada()` na classe base e nas subclasses e para armazenar seu retorno antes de criar o ingresso.  
+**Como verifiquei:** revisando o fluxo de inscrição, a criação de `Ingresso(codigo, valor_pago)` e a atualização das vagas.  
+**O que descartei:** chamar o método de cálculo sem utilizar seu retorno ou tentar acessar atributos que não existem.
+
+### Entrada 7 ============================================
+**Data e hora:** 2026-12-04, 01:56  
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI.  
+**Prompt (reconstruído):** "O projeto está batendo com a UML? Como ficaria a UML correta considerando a implementação?"  
+**Resposta (resumo):** foi discutida a comparação entre as classes implementadas, seus atributos, métodos, heranças e relacionamentos com o diagrama UML.  
+**O que entendi:** a UML precisa representar corretamente a estrutura das classes e seus relacionamentos. Quando a implementação muda, o diagrama também pode precisar ser atualizado.  
+**O que mudei:** considerei a revisão da UML em relação às classes que desenvolvi.  
+**Como verifiquei:** comparando os atributos, métodos e relacionamentos das classes com o diagrama.
+
+### Entrada 8 ============================================
+**Data e hora:** 2026-12-09, 01:07  
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI.  
+**Prompt (reconstruído):** "Estou recebendo UndefinedError: 'dominio.ingresso.Ingresso object' has no attribute 'evento'. O que está causando esse problema?"  
+**Resposta (resumo):** foi identificado que o template `meus_ingressos.html` tentava acessar o atributo `evento` de um objeto `Ingresso`, mas esse atributo não existe na classe. Também foi observado que o atributo correto para o valor é `valor_pago`, e não `valor`.  
+**O que entendi:** o Jinja2 acessa os atributos dos objetos Python enviados pelo Flask. Se o template tentar acessar um atributo inexistente, pode ocorrer um `UndefinedError`.  
+**O que mudei:** a orientação foi utilizar `ingresso.valor_pago` no template, em vez de acessar `evento.calcular_taxa_entrada()`.  
+**Como verifiquei:** é necessário executar novamente a página de meus ingressos para confirmar a correção.  
+**O que descartei:** presumir que cada ingresso possui automaticamente uma referência ao evento apenas porque o evento mantém uma lista de ingressos.
+
+### Entrada 9 ============================================
+**Data e hora:** 2026-12-04, 04:14 AM 
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI.  
+**Prompt (reconstruído):** "Depois de enviar minha branch para o GitHub, o dono do repositório precisa fazer o merge? Qual é o próximo passo?"  
+**Resposta (resumo):** foi explicado o fluxo de contribuição com branches: commit, push, abertura de Pull Request, revisão e merge na branch de destino.  
+**O que entendi:** enviar uma branch para o GitHub não significa que as alterações já foram incorporadas à branch principal. O Pull Request permite revisar as mudanças antes do merge.  
+**O que mudei:** passei a considerar o uso de Pull Request para integrar minhas contribuições ao projeto.  
+**Como verifiquei:** conferindo a branch enviada e o Pull Request no GitHub.  
+**O que descartei:** considerar o push como conclusão da integração das alterações.
+
+### Entrada 10 ============================================
+**Data e hora:** 2026-12-09, 01:08 AM 
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI.  
+**Prompt (reconstruído):** "Ao executar python app.py, recebo AssertionError: View function mapping is overwriting an existing endpoint function: inscrever_evento. O que significa esse erro?"  
+**Resposta (resumo):** foi explicado que o Flask encontrou duas funções registradas com o mesmo endpoint, provavelmente devido a declarações duplicadas de `inscrever_evento`. A orientação foi localizar as declarações e verificar se representam a mesma funcionalidade.  
+**O que entendi:** por padrão, o Flask utiliza o nome da função como endpoint. Duas funções diferentes não devem registrar o mesmo endpoint.  
+**O que mudei:** a orientação foi inspecionar as rotas no `app.py` antes de remover ou renomear qualquer função.  
+**Como verifiquei:** procurando as ocorrências de `def inscrever_evento` e conferindo os decorators `@app.route`.  
+**O que descartei:** apagar uma das rotas sem verificar sua finalidade.
+
+### Entrada 11 ============================================
+**Data e hora:** 2026-12-04, 01:17 AM
+**Ferramenta e modelo:** ChatGPT, GPT-6, da OpenAI.  
+**Prompt (reconstruído):** "Explique o conceito de abstração na programação orientada a objetos e por que a classe Evento do nosso projeto deve ser abstrata."  
+**Resposta (resumo):** foi explicado que abstração é um dos pilares da POO e consiste em representar as características e os comportamentos essenciais de um objeto, deixando os detalhes específicos para as classes responsáveis por implementá-los. No SEDGECA, a classe `Evento` representa a estrutura geral de um evento, enquanto `EventoGratuito` e `EventoPago` implementam comportamentos específicos.  
+**O que entendi:** abstração permite definir uma estrutura comum sem precisar implementar todos os comportamentos específicos na classe principal. A classe `Evento` reúne os elementos compartilhados, enquanto suas subclasses definem como calcular o valor da entrada.  
+**O que mudei:** utilizei esse entendimento para compreender a escolha de `Evento` como classe abstrata e o uso do método `calcular_taxa_entrada()` como método abstrato.  
+**Como verifiquei:** analisando a herança entre `Evento`, `EventoGratuito` e `EventoPago` e observando as implementações específicas do método nas subclasses.  
+**O que descartei:** criar uma classe `Evento` genérica que pudesse ser instanciada diretamente, sem definir o comportamento específico exigido pelas subclasses.
