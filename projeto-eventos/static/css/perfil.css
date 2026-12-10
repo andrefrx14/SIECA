@@ -29,7 +29,6 @@ body {
   padding: 0 24px;
 }
 
-/* Cabeçalho da página */
 .pagina-perfil {
   padding: 48px 24px 64px;
 }
@@ -55,7 +54,6 @@ body {
   color: var(--texto-suave);
 }
 
-/* Botões */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -101,7 +99,6 @@ body {
   background-color: rgba(49, 95, 158, 0.18);
 }
 
-/* Grade principal */
 .grade-perfil {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -116,7 +113,6 @@ body {
   overflow: hidden;
 }
 
-/* Card esquerdo (Resumo) */
 .card-resumo {
   display: flex;
   flex-direction: column;
@@ -157,7 +153,6 @@ body {
   color: var(--texto);
 }
 
-/* Card direito (Detalhes) */
 .card-detalhes {
   padding: 32px;
 }
@@ -227,7 +222,6 @@ body {
   margin: 32px 0 28px;
 }
 
-/* Senha e segurança */
 .seguranca-cabecalho {
   display: flex;
   align-items: center;
@@ -274,7 +268,6 @@ body {
   display: none;
 }
 
-/* Responsividade */
 @media (max-width: 900px) {
   .grade-perfil {
     grid-template-columns: 1fr;

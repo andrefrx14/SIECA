@@ -27,7 +27,6 @@ body {
   min-height: 100vh;
 }
 
-/* Sidebar */
 .sidebar {
   width: 260px;
   background-color: var(--texto);
@@ -150,7 +149,6 @@ body {
   color: #ffffff;
 }
 
-/* Área principal à direita */
 .area-principal {
   flex: 1;
   display: flex;
@@ -193,7 +191,6 @@ body {
   outline: none;
 }
 
-/* Conteúdo */
 .conteudo-principal {
   padding: 36px;
   max-width: 1140px;
@@ -227,7 +224,6 @@ body {
   color: var(--texto-suave);
 }
 
-/* Seção de eventos */
 .secao-cabecalho {
   display: flex;
   align-items: center;
@@ -343,7 +339,6 @@ body {
   color: var(--principal);
 }
 
-/* Estado vazio quando não há eventos criados */
 .estado-vazio {
   background-color: var(--fundo-form);
   border: 1px dashed var(--borda);
@@ -374,7 +369,6 @@ body {
   background-color: var(--principal-dark);
 }
 
-/* Responsividade */
 @media (max-width: 820px) {
   .layout-dashboard {
     flex-direction: column;

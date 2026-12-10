@@ -159,7 +159,6 @@ body {
   }
 }
 
-/* Área Principal */
 .area-principal {
   flex: 1;
   display: flex;
@@ -224,7 +223,6 @@ body {
   font-size: 0.95rem;
 }
 
-/* Cards de Ingresso (Estilo Bilhete) */
 .lista-ingressos {
   display: flex;
   flex-direction: column;
@@ -348,7 +346,6 @@ body {
   background-color: #1d4ed8;
 }
 
-/* Estado Vazio */
 .estado-vazio {
   background-color: #ffffff;
   border: 1px dashed #cbd5e1;
@@ -368,7 +365,6 @@ body {
   font-size: 0.92rem;
 }
 
-/* Modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
